@@ -41,7 +41,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { Message } from '@arco-design/web-vue'
 import { IconUser, IconLock } from '@arco-design/web-vue/es/icon'
 import '@arco-design/web-vue/es/message/style/css.js'
-import { useLoginForm, VALIDATION } from '@/composables/useLoginForm'
+import { useLoginForm, VALIDATION, PASSWORD_PATTERN } from '@/composables/useLoginForm'
 import { bindRipple, unbindRipple } from '@/utils/ripple'
 
 const { form, loading, submitLogin } = useLoginForm({
@@ -59,6 +59,7 @@ const rules = {
   password: [
     { required: true, message: VALIDATION.password.requiredMsg },
     { minLength: VALIDATION.password.min, maxLength: VALIDATION.password.max, message: VALIDATION.password.lengthMsg },
+    { match: PASSWORD_PATTERN, message: VALIDATION.password.patternMsg },
   ],
 }
 

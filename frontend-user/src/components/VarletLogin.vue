@@ -49,7 +49,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { Snackbar } from '@varlet/ui'
 import '@varlet/ui/es/snackbar/style/index.mjs'
-import { useLoginForm, VALIDATION } from '@/composables/useLoginForm'
+import { useLoginForm, VALIDATION, PASSWORD_PATTERN } from '@/composables/useLoginForm'
 import { bindRipple, unbindRipple } from '@/utils/ripple'
 
 const { form, loading, submitLogin } = useLoginForm({
@@ -67,6 +67,7 @@ const usernameRules = [
 const passwordRules = [
   (v: string) => !!v || VALIDATION.password.requiredMsg,
   (v: string) => (v.length >= VALIDATION.password.min && v.length <= VALIDATION.password.max) || VALIDATION.password.lengthMsg,
+  (v: string) => PASSWORD_PATTERN.test(v) || VALIDATION.password.patternMsg,
 ]
 
 async function handleSubmit() {
