@@ -9,8 +9,8 @@ export interface LoginResult {
 }
 
 const TEST_ACCOUNTS = [
-  { username: 'admin', password: 'admin123' },
-  { username: 'user', password: 'user123' },
+  { username: 'admin', password: 'Admin@123' },
+  { username: 'user', password: 'User@123' },
 ]
 
 export function mockLogin(form: LoginForm): Promise<LoginResult> {

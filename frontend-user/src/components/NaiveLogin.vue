@@ -52,7 +52,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useMessage, type FormInst, type FormRules } from 'naive-ui'
-import { useLoginForm, VALIDATION } from '@/composables/useLoginForm'
+import { useLoginForm, VALIDATION, PASSWORD_PATTERN } from '@/composables/useLoginForm'
 import { bindRipple, unbindRipple } from '@/utils/ripple'
 
 const message = useMessage()
@@ -68,6 +68,7 @@ const rules: FormRules = {
   password: [
     { required: true, message: VALIDATION.password.requiredMsg, trigger: 'blur' },
     { min: VALIDATION.password.min, max: VALIDATION.password.max, message: VALIDATION.password.lengthMsg, trigger: 'blur' },
+    { pattern: PASSWORD_PATTERN, message: VALIDATION.password.patternMsg, trigger: 'blur' },
   ],
 }
 

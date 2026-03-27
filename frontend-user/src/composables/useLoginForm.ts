@@ -4,7 +4,22 @@ import { mockLogin, type LoginForm } from '@/utils/auth'
 /** 统一验证规则常量 */
 export const VALIDATION = {
   username: { required: true, min: 3, max: 20, requiredMsg: '请输入账号', lengthMsg: '账号长度 3-20 个字符' },
-  password: { required: true, min: 6, max: 30, requiredMsg: '请输入密码', lengthMsg: '密码长度 6-30 个字符' },
+  password: { required: true, min: 8, max: 30, requiredMsg: '请输入密码', lengthMsg: '密码长度 8-30 个字符', patternMsg: '密码必须包含大小写字母及特殊字符' },
+}
+
+export const PASSWORD_PATTERN = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).+$/
+
+export function validatePassword(password: string): { valid: boolean; message?: string } {
+  if (!password) {
+    return { valid: false, message: VALIDATION.password.requiredMsg }
+  }
+  if (password.length < VALIDATION.password.min || password.length > VALIDATION.password.max) {
+    return { valid: false, message: VALIDATION.password.lengthMsg }
+  }
+  if (!PASSWORD_PATTERN.test(password)) {
+    return { valid: false, message: VALIDATION.password.patternMsg }
+  }
+  return { valid: true }
 }
 
 export function useLoginForm(
