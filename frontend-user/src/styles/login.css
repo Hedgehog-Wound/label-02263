@@ -1,0 +1,508 @@
+.login-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-mid), var(--bg-gradient-end));
+  position: relative;
+  overflow: hidden;
+}
+
+.particles-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  padding: var(--spacing-xl);
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  animation: cardFadeIn 0.6s ease-out;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.login-header h2 {
+  color: var(--text-primary);
+  font-size: var(--font-xl);
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+}
+
+.login-header p {
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+}
+
+/* ===== 首页导航 ===== */
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 卡片悬浮效果 */
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-4px) translateX(4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* 卡片背景光效 */
+.nav-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.nav-item:hover::before {
+  left: 100%;
+}
+
+/* 卡片底部发光效果 */
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.nav-item:hover::after {
+  opacity: 0.6;
+}
+
+.nav-item .nav-label {
+  font-size: var(--font-lg);
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.nav-item:hover .nav-label {
+  transform: translateX(2px);
+}
+
+.nav-item .nav-arrow {
+  font-size: 18px;
+  opacity: 0.5;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-item:hover .nav-arrow {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+.nav-item.naive {
+  color: #18a058;
+}
+
+.nav-item.naive:hover {
+  box-shadow: 0 8px 24px rgba(24, 160, 88, 0.3), 0 4px 12px rgba(24, 160, 88, 0.2);
+}
+
+.nav-item.arco {
+  color: #165dff;
+}
+
+.nav-item.arco:hover {
+  box-shadow: 0 8px 24px rgba(22, 93, 255, 0.3), 0 4px 12px rgba(22, 93, 255, 0.2);
+}
+
+.nav-item.varlet {
+  color: #7852f3;
+}
+
+.nav-item.varlet:hover {
+  box-shadow: 0 8px 24px rgba(120, 82, 243, 0.3), 0 4px 12px rgba(120, 82, 243, 0.2);
+}
+
+/* ===== 登录页底部返回 ===== */
+.login-footer {
+  margin-top: var(--spacing-lg);
+  margin-bottom: calc(-1 * var(--spacing-xl));
+  margin-left: calc(-1 * var(--spacing-xl));
+  margin-right: calc(-1 * var(--spacing-xl));
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.back-link {
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.back-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transition: width 0.3s ease;
+}
+
+.back-link:hover {
+  color: #667eea;
+}
+
+.back-link:hover::after {
+  width: 100%;
+}
+
+/* ===== 表单通用 ===== */
+.form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-label {
+  display: block;
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  margin-bottom: var(--spacing-xs);
+  font-weight: 500;
+}
+
+/* ===== 登录按钮美化 + 涟漪效果 ===== */
+.login-card .n-button--primary-type,
+.login-card .arco-btn-primary,
+.login-card .var-button--primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 按钮光效 */
+.login-card .n-button--primary-type::before,
+.login-card .arco-btn-primary::before,
+.login-card .var-button--primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+  z-index: 1;
+}
+
+.login-card .n-button--primary-type:hover,
+.login-card .arco-btn-primary:hover,
+.login-card .var-button--primary:hover {
+  background: linear-gradient(135deg, #7c8ff0 0%, #8a5bb8 100%) !important;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6) !important;
+  transform: translateY(-2px);
+}
+
+.login-card .n-button--primary-type:hover::before,
+.login-card .arco-btn-primary:hover::before,
+.login-card .var-button--primary:hover::before {
+  left: 100%;
+}
+
+.login-card .n-button--primary-type:active,
+.login-card .arco-btn-primary:active,
+.login-card .var-button--primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(102, 126, 234, 0.4) !important;
+}
+
+.login-card .n-button--primary-type:disabled,
+.login-card .arco-btn-primary:disabled,
+.login-card .var-button--primary:disabled {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  opacity: 0.6;
+  transform: none !important;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2) !important;
+}
+
+/* 涟漪效果容器 */
+.login-card .n-button--primary-type .n-button__content,
+.login-card .arco-btn-primary,
+.login-card .var-button--primary {
+  position: relative;
+  z-index: 2;
+}
+
+/* 涟漪动画 */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+  animation: ripple 0.6s ease-out;
+  z-index: 1;
+}
+
+/* Naive UI 按钮特殊处理 */
+.login-card .n-button--primary-type .n-button__border,
+.login-card .n-button--primary-type .n-button__state-border {
+  border: none !important;
+}
+
+/* Arco Design 按钮加载状态 */
+.login-card .arco-btn-primary.arco-btn-loading {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+/* Varlet 按钮加载状态 */
+.login-card .var-button--primary.var-button--loading {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+/* ===== UI 库 label 颜色覆盖 ===== */
+.login-card .n-form-item-label,
+.login-card .arco-form-item-label,
+.login-card .form-label {
+  color: var(--text-secondary) !important;
+}
+
+/* ===== Naive UI input overrides ===== */
+.login-card .n-input {
+  --n-border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  --n-border-hover: 1px solid #667eea !important;
+  --n-border-focus: 1px solid #667eea !important;
+  --n-color: rgba(255, 255, 255, 0.08) !important;
+  --n-color-focus: rgba(255, 255, 255, 0.12) !important;
+  --n-text-color: #ffffff !important;
+  --n-placeholder-color: rgba(255, 255, 255, 0.35) !important;
+  --n-caret-color: #ffffff !important;
+  --n-color-disabled: rgba(255, 255, 255, 0.05) !important;
+  --n-text-color-disabled: rgba(255, 255, 255, 0.3) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  transition: all 0.3s ease !important;
+}
+
+.login-card .n-input .n-input__input-el,
+.login-card .n-input .n-input__textarea-el {
+  color: #ffffff !important;
+  caret-color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.login-card .n-input .n-input__input-el::placeholder,
+.login-card .n-input .n-input__textarea-el::placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.login-card .n-input .n-input__prefix {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.login-card .n-input .n-input__suffix {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.login-card .n-input .n-input__state-border,
+.login-card .n-input .n-input__border {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.login-card .n-input:hover .n-input__state-border {
+  border-color: #667eea !important;
+}
+
+.login-card .n-input.n-input--focus .n-input__state-border {
+  border-color: #667eea !important;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25) !important;
+}
+
+.login-card .n-input-wrapper,
+.login-card .n-input .n-input-wrapper {
+  background-color: transparent !important;
+}
+
+/* ===== Arco Design input overrides ===== */
+.login-card .arco-input-wrapper,
+.login-card .arco-input-password {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  transition: all 0.3s ease !important;
+}
+
+.login-card .arco-input-wrapper:hover,
+.login-card .arco-input-password:hover {
+  border-color: #667eea !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.login-card .arco-input-wrapper.arco-input-focus,
+.login-card .arco-input-password.arco-input-focus {
+  border-color: #667eea !important;
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.25) !important;
+}
+
+.login-card .arco-input {
+  color: #ffffff !important;
+  caret-color: #ffffff !important;
+}
+
+.login-card .arco-input::placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.login-card .arco-input-prefix {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.login-card .arco-input-suffix .arco-icon {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* ===== VARLET input overrides ===== */
+.login-card .var-input__controller {
+  color: #ffffff !important;
+  transition: all 0.3s ease !important;
+}
+
+.login-card .var-input input {
+  color: #ffffff !important;
+  transition: all 0.3s ease !important;
+  caret-color: #ffffff !important;
+}
+
+.login-card .var-input input::placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.login-card .var-input .var-input__line {
+  background: rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.3s ease !important;
+}
+
+.login-card .var-input:hover .var-input__line {
+  background: rgba(102, 126, 234, 0.5) !important;
+}
+
+.login-card .var-input--focus .var-input__line {
+  background: #667eea !important;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4) !important;
+}
+
+.login-card .var-field-decorator__placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Varlet 验证错误信息预留空间，防止高度跳动 */
+.login-card .form-group .var-input {
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.login-card .form-group .var-form-details {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+/* 增加表单项和按钮之间的间距 */
+.login-card .n-form,
+.login-card .arco-form,
+.login-card .var-form {
+  margin-bottom: var(--spacing-md);
+}
+
+.login-card .n-button,
+.login-card .arco-btn,
+.login-card .var-button {
+  margin-top: var(--spacing-md);
+}
+
+/* ===== 统一三个登录页表单区域高度 ===== */
+.login-card .form-content {
+  min-height: 240px;
+}
+
+/* ===== 小屏适配 ===== */
+@media (max-width: 480px) {
+  .login-card {
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+  }
+
+  .login-header h2 {
+    font-size: 20px;
+  }
+}
