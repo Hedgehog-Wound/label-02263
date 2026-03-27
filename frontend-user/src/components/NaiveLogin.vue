@@ -68,6 +68,7 @@ const rules: FormRules = {
   password: [
     { required: true, message: VALIDATION.password.requiredMsg, trigger: 'blur' },
     { min: VALIDATION.password.min, max: VALIDATION.password.max, message: VALIDATION.password.lengthMsg, trigger: 'blur' },
+    { pattern: VALIDATION.password.pattern, message: VALIDATION.password.patternMsg, trigger: 'blur' },
   ],
 }
 

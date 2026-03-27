@@ -59,6 +59,7 @@ const rules = {
   password: [
     { required: true, message: VALIDATION.password.requiredMsg },
     { minLength: VALIDATION.password.min, maxLength: VALIDATION.password.max, message: VALIDATION.password.lengthMsg },
+    { pattern: VALIDATION.password.pattern, message: VALIDATION.password.patternMsg },
   ],
 }
 

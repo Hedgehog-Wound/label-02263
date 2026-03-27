@@ -67,6 +67,7 @@ const usernameRules = [
 const passwordRules = [
   (v: string) => !!v || VALIDATION.password.requiredMsg,
   (v: string) => (v.length >= VALIDATION.password.min && v.length <= VALIDATION.password.max) || VALIDATION.password.lengthMsg,
+  (v: string) => VALIDATION.password.pattern.test(v) || VALIDATION.password.patternMsg,
 ]
 
 async function handleSubmit() {
